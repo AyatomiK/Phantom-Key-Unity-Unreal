@@ -20,17 +20,27 @@ const LESSONS = window.LESSONS || [];
 // ---------------------------------------------------------------- відеоуроки
 const video = document.getElementById('video');
 const list = document.getElementById('playlist');
+// ролики з позначкою (tag) — поза нумерацією уроків
+const num = i => LESSONS.slice(0, i + 1).filter(l => !l.tag).length;
+const label = i => (LESSONS[i].tag ? `${LESSONS[i].tag} · ` : `${num(i)}. `) + LESSONS[i].title;
+const anchor = i => LESSONS[i].id || 'lesson-' + num(i);
 function open(i, play) {
   const l = LESSONS[i]; if (!l) return;
   video.src = l.file; video.poster = l.poster;
-  document.getElementById('vTitle').textContent = `${i + 1}. ${l.title}`;
+  document.getElementById('vTitle').textContent = label(i);
   document.getElementById('vDesc').textContent = l.desc;
   list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('on', k === i));
   if (play) video.play().catch(() => {});
-  history.replaceState(null, '', '#lesson-' + (i + 1));
+  history.replaceState(null, '', '#' + anchor(i));
 }
-list.innerHTML = LESSONS.map((l, i) => `<li data-i="${i}"><img src="${l.poster}" alt="" loading="lazy"><div><b>${i + 1}. ${l.title}</b><small>${l.dur} · ${l.desc}</small></div></li>`).join('');
+list.innerHTML = LESSONS.map((l, i) => `<li data-i="${i}" class="${l.tag ? 'tagged' : ''}"><img src="${l.poster}" alt="" loading="lazy"><div><b>${l.tag ? `<i class="tag">${l.tag}</i>` : `${num(i)}. `}${l.title}</b><small>${l.dur} · ${l.desc}</small></div></li>`).join('');
 list.onclick = e => { const li = e.target.closest('li'); if (li) { open(+li.dataset.i, true); document.getElementById('lessons').scrollIntoView({ behavior: 'smooth' }); } };
-video.onended = () => { const i = LESSONS.findIndex(l => video.src.endsWith(l.file)); if (i >= 0 && i < LESSONS.length - 1) open(i + 1, true); };
-const m = location.hash.match(/^#lesson-(\d+)/);
-open(m ? +m[1] - 1 : 0, false);
+video.onended = () => { const i = LESSONS.findIndex(l => video.src.endsWith(l.file)); if (i >= 0 && !LESSONS[i].tag && i < LESSONS.length - 1) open(i + 1, true); };
+function fromHash(play) {
+  const h = location.hash.slice(1);
+  const i = LESSONS.findIndex((l, k) => anchor(k) === h);
+  if (i >= 0) { open(i, play); if (play) document.getElementById('lessons').scrollIntoView({ behavior: 'smooth' }); return true; }
+  return false;
+}
+addEventListener('hashchange', () => fromHash(true));
+if (!fromHash(false)) open(0, false);

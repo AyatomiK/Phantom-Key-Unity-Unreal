@@ -66,3 +66,6 @@ footer img { width: 24px; vertical-align: middle; border-radius: 50%; } footer .
   .hero, .player { grid-template-columns: 1fr; } .grid, .tiers, .steps { grid-template-columns: 1fr; } .top nav { display: none; }
   .hero-art { min-height: 340px; } .bubble { position: static; margin-top: -30px; }
 }
+
+.playlist .tag { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; padding: 2px 8px; margin-right: 6px; border-radius: 999px; background: linear-gradient(90deg,#a855f7,#ec4899); color: #fff; vertical-align: 1px; }
+.playlist li.tagged { border-color: rgba(236,72,153,.45); }
