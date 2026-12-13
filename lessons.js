@@ -6,5 +6,5 @@ window.LESSONS = [
   { file: 'video/lesson3.mp4', poster: 'video/lesson3.jpg', dur: '3:16', title: 'Чити й сканер пам’яті', desc: 'Готові чити, улюблені значення, заморожування й пошук чисел у пам’яті.' },
   { file: 'video/lesson4.mp4', poster: 'video/lesson4.jpg', dur: '2:56', title: 'Українізатор гри', desc: 'Живий переклад, мод-українізатор у файлах гри, шрифти, правки й відкат.' },
   { file: 'video/lesson5.mp4', poster: 'video/lesson5.jpg', dur: '2:29', title: 'Озвучка, пакети й збереження', desc: 'Голоси персонажів, пакети перекладу, каталог і резервні копії сейвів.' },
-  { file: 'video/lesson6.mp4', poster: 'video/lesson6.jpg', dur: '3:23', title: 'Профіль, титули, підписка й налаштування', desc: 'Досягнення, титули, Phantom Key+, теми, оновлення, голосова помічниця й Ctrl+K.' },
+  { file: 'video/lesson6.mp4', poster: 'video/lesson6.jpg', dur: '3:43', title: 'Профіль, титули, підписка й налаштування', desc: 'Досягнення, титули, Phantom Key+, теми, оновлення, голосова помічниця й Ctrl+K.' },
 ];
