@@ -5,9 +5,15 @@ const LESSONS = window.LESSONS || [];
 // ---------------------------------------------------------------- остання версія
 (async () => {
   try {
+    let rel;
     const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
-    if (!r.ok) return;
-    const rel = await r.json();
+    if (r.ok) rel = await r.json();
+    else {   // стабільного релізу ще немає — беремо найновіший (бету)
+      const l = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=5`);
+      if (!l.ok) return;
+      rel = (await l.json()).find(x => !x.draft);
+      if (!rel) return;
+    }
     const a = (rel.assets || []).find(x => x.name === 'PhantomKey-Setup.exe') || (rel.assets || []).find(x => /Setup.*\.exe$/i.test(x.name));
     if (!a) return;
     document.querySelectorAll('[data-dl]').forEach(el => { el.href = a.browser_download_url; });
