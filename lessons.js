@@ -1,6 +1,6 @@
 // Список відеоуроків: Ліра пояснює програму від установлення до всіх розділів.
 window.LESSONS = [
-  { tag: 'Нове', id: 'record', file: 'video/lira-record.mp4', poster: 'video/lira-record.jpg', dur: '2:24', title: 'Запис екрана: ігри без просідань FPS', desc: 'Нова вкладка 2.5: запис гри відеокартою (NVIDIA, AMD, Intel), вибір роздільності, кадрів і формату, звук гри й мікрофона та миттєвий повтор останньої хвилини.' },
+  { tag: 'Нове', id: 'record', file: 'video/lira-record.mp4', poster: 'video/lira-record.jpg', dur: '3:05', title: 'Запис екрана: ігри без просідань FPS', desc: 'Нова вкладка 2.5: запис гри відеокартою (NVIDIA, AMD, Intel), вибір роздільності, кадрів і формату, звук гри й мікрофона та миттєвий повтор останньої хвилини.' },
   { tag: 'Нове', id: 'minecraft', file: 'video/lira-minecraft.mp4', poster: 'video/lira-minecraft.jpg', dur: '3:51', title: 'Ліра у моїй грі: граємо разом у Minecraft', desc: 'Ліра заходить у твій світ як другий гравець: ходить поруч, рубає дерево, захищає від монстрів, полює на кріперів і просто розмовляє з тобою.' },
   { tag: 'Нове', id: 'whatsnew', file: 'video/whatsnew-2.4.mp4', poster: 'video/whatsnew-2.4.jpg', dur: '6:00', title: 'Що нового у 2.4: 11 функцій', desc: 'Перерви голосом, фото-режим, тижневий підсумок, профілі графіки, самоперевірка, підказки про переклад і реакції Ліри в грі.' },
   { file: 'video/lesson1.mp4', poster: 'video/lesson1.jpg', dur: '2:36', title: 'Встановлення Phantom Key', desc: 'Завантаження з сайту, вікно SmartScreen, установник і перший запуск.' },
